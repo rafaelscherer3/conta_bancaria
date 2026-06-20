@@ -4,6 +4,8 @@ import java.util.Scanner;
 
 import conta_bancaria.model.Conta;
 import conta_bancaria.util.Cores;
+import conta_bancaria.model.ContaCorrente;
+import conta_bancaria.model.ContaPoupanca;
 
 public class Menu {
 	public static void main(String[] args) {
@@ -29,6 +31,38 @@ public class Menu {
 		c1.depositar(5000.0f);
 		c1.visualizar();
 		
+		// Teste Conta Corrente
+
+		ContaCorrente cc1 = new ContaCorrente(
+			2,
+			123,
+			1,
+			"Joãylson Pereira",
+			5000.0f,
+			100.0f
+		);
+
+		cc1.visualizar();
+
+		cc1.sacar(1000.0f);
+		cc1.visualizar();
+
+
+		// Teste Conta Poupança
+
+		ContaPoupanca cp1 = new ContaPoupanca(
+			3,
+			123,
+			2,
+			"Maryzinetthy Souza",
+			8000.0f,
+			51
+		);
+
+		cp1.visualizar();
+
+		cp1.depositar(2000.0f);
+		cp1.visualizar();
 		
 		Scanner leia = new Scanner(System.in);
 		
