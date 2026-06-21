@@ -58,5 +58,45 @@ public class ContaController {
 			System.out.println("\nConta não encontrada!");
 		}
 	}
+	public void sacar(int numero, float valor) {
+		Conta conta = procurarPorNumero(numero);
+
+		if (conta != null) {
+			if (conta.sacar(valor)) {
+				System.out.println("\nSaque realizado com sucesso!");
+			}
+		} else {
+			System.out.println("\nConta não encontrada!");
+		}
+	}
+	
+	public void depositar(int numero, float valor) {
+		Conta conta = procurarPorNumero(numero);
+
+		if (conta != null) {
+			conta.depositar(valor);
+			System.out.println("\nDepósito realizado com sucesso!");
+		} else {
+			System.out.println("\nConta não encontrada!");
+		}
+	}
+	
+	public void transferir(int numeroOrigem, int numeroDestino, float valor) {
+
+		Conta origem = procurarPorNumero(numeroOrigem);
+		Conta destino = procurarPorNumero(numeroDestino);
+
+		if (origem != null && destino != null) {
+
+			if (origem.sacar(valor)) {
+				destino.depositar(valor);
+
+				System.out.println("\nTransferência realizada com sucesso!");
+			}
+
+		} else {
+			System.out.println("\nConta origem ou destino não encontrada!");
+		}
+	}
 	
 }
